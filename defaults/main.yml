@@ -1,3 +1,5 @@
-#SPDX-License-Identifier: MIT-0
----
-# defaults file for ssh_git_copy
+ssh_git_copy_src_dir: /home/admin/.ssh
+ssh_git_copy_dest_dir: /home/ansible/.ssh
+
+ssh_git_copy_config_file: /home/ansible/.ssh/config
+ssh_git_copy_key_name: github.pem

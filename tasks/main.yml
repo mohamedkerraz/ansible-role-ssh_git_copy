@@ -1,18 +1,15 @@
-#SPDX-License-Identifier: MIT-0
----
-# tasks file for ssh_git_copy
-- name: Create .ssh directory for docker User
+- name: Create .ssh directory for user target
   become: true
   ansible.builtin.file:
-    path: /home/docker/.ssh/
+    path: "{{ ssh_git_copy_dest_dir }}"
     state: directory
     mode: "0700"
 
 - name: Copy the git ssh key
   become: true
   ansible.builtin.copy:
-    src: /home/admin/.ssh/github.pem
-    dest: /home/docker/.ssh/github.pem
+    src: "{{ ssh_git_copy_src_dir }}/{{ ssh_git_copy_key_name }}"
+    dest: "{{ ssh_git_copy_dest_dir }}/{{ ssh_git_copy_key_name }}"
     mode: "0600"
 
 - name: Copy git config
@@ -22,8 +19,8 @@
       Host github.com
         HostName github.com
         User git
-        IdentityFile ~/.ssh/github.pem
+        IdentityFile ~/.ssh/{{ ssh_git_copy_key_name }}
         PreferredAuthentications publickey
         IdentitiesOnly yes
-    dest: /home/docker/.ssh/config
+    dest: "{{ ssh_git_copy_config_file }}"
     mode: "0644"
